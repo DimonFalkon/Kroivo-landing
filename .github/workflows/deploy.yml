@@ -1,0 +1,75 @@
+name: Deploy Kroivo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kroivo-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'DimonFalkon/Kroivo-landing'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: production
+      url: https://kroivo.dfworks.ru
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Validate and stage static files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find assets index.html style.css main.js -type l -print -quit)"
+          for file in index.html style.css main.js assets/{icon.svg,lake.webp,preview.png,preview-dark.png,onest-latin.woff2,onest-cyrillic.woff2}; do
+            test -s "$file"
+          done
+          node --check main.js
+          mkdir "$RUNNER_TEMP/site"
+          cp -R index.html style.css main.js assets "$RUNNER_TEMP/site/"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/site/version.txt"
+
+      - name: Publish main
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          ssh_dir="$(mktemp -d)"
+          trap 'rm -f "$ssh_dir/key" "$ssh_dir/known_hosts"; rmdir "$ssh_dir"' EXIT
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          unset DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS
+          export RSYNC_RSH="ssh -p $DEPLOY_PORT -i $ssh_dir/key -o BatchMode=yes -o IdentitiesOnly=yes -o HostKeyAlias=kroivo-deploy -o UserKnownHostsFile=$ssh_dir/known_hosts -o StrictHostKeyChecking=yes -o ConnectTimeout=15"
+          rsync -rcpz --delay-updates --delete-delay --chmod=D755,F644 \
+            "$RUNNER_TEMP/site/" "$DEPLOY_USER@$DEPLOY_HOST:"
+
+      - name: Verify live revision and page
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://kroivo.dfworks.ru
+          for i in {1..5}; do
+            if [[ "$(curl -fsS --max-time 10 "$base/version.txt")" == "$GITHUB_SHA" ]] &&
+               curl -fsS --max-time 10 "$base/" | cmp - index.html; then
+              echo "Published $GITHUB_SHA"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::The public site does not match the commit"
+          exit 1

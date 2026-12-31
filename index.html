@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kroivo — разделение и сборка больших файлов на macOS и Windows</title>
+  <meta name="description" content="Раздели большой файл или папку на части, передай их удобным способом и собери обратно. Kroivo работает локально на macOS и Windows. Бесплатно, с открытым исходным кодом.">
+  <meta name="theme-color" content="#080d18">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="preload" href="assets/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.77 2.71 1.26 3.37.96.1-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.8 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.08a4.5 4.5 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.06.79 2.15v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5m12.6-12.6 1.5-1.5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/></symbol>
+  </svg>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.svg" width="50" height="50" alt="">Kroivo</a>
+    <nav aria-label="Основная навигация">
+      <button class="menu-button" aria-label="Меню" aria-controls="sections" aria-expanded="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
+      </button>
+      <div id="sections">
+        <a href="#how">Как это работает</a>
+        <a href="#faq">Вопросы</a>
+      </div>
+      <a class="repo" href="https://github.com/DimonFalkon/Kroivo">
+        <svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="arrow" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="headline">
+      <div class="intro">
+        <p class="eyebrow">Бесплатно <span>·</span> Открытый исходный код</p>
+        <h1 id="headline">Как отправить<br> <span class="aqua">120 ГБ</span>, если<br> лимит — <span class="violet">50</span>?</h1>
+        <p class="lead">Kroivo разделит видео на три части. Отправь их через своё облако, а получатель соберёт исходный файл у себя.</p>
+      </div>
+      <div class="downloads">
+        <div>
+          <a class="button mac" href="https://github.com/DimonFalkon/Kroivo/releases/latest/download/Kroivo-macOS.zip" aria-describedby="mac-req">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.04.9c.12 1.42-.51 2.87-1.35 3.88-.91 1.1-2.38 1.94-3.78 1.83-.17-1.39.51-2.87 1.33-3.8C14.15 1.73 15.72.93 17.04.9ZM20.9 8.44a5.16 5.16 0 0 0-2.45 4.33 5.06 5.06 0 0 0 3.06 4.64 12.8 12.8 0 0 1-1.58 3.27c-.99 1.41-2 2.81-3.57 2.84-1.53.03-2.02-.91-3.78-.91-1.77 0-2.32.88-3.78.94-1.52.06-2.68-1.53-3.67-2.94C3.12 17.7 1.58 12.4 3.66 8.82a5.7 5.7 0 0 1 4.81-2.9c1.51-.03 2.92 1.01 3.8 1.01.9 0 2.54-1.24 4.3-1.06 1.84.08 3.26.8 4.33 2.57Z"/></svg>
+            <span>Скачать для <strong>macOS</strong></span>
+          </a>
+          <small id="mac-req">macOS 12+<span> · </span><span>Apple Silicon и Intel</span></small>
+        </div>
+        <div>
+          <a class="button windows" href="https://github.com/DimonFalkon/Kroivo/releases/latest/download/Kroivo-Windows-x64.zip" aria-describedby="win-req">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 1h10.3v10.3H1zM12.7 1H23v10.3H12.7zM1 12.7h10.3V23H1zM12.7 12.7H23V23H12.7z"/></svg>
+            <span>Скачать для <strong>Windows</strong></span>
+          </a>
+          <small id="win-req">x64<span> · </span>Требуется <span>WebView2 Runtime</span></small>
+        </div>
+      </div>
+      <figure class="demo" aria-label="Демонстрация разделения и сборки видео">
+        <figcaption>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="3"/><path d="M7 3v18m10-18v18M3 9h4m-4 6h4m10-6h4m-4 6h4M7 12h10"/></svg>
+          Фильм.mov <span>·</span> <span>120 ГБ</span>
+        </figcaption>
+        <div class="player" aria-hidden="true">
+          <div class="piece">
+            <div class="frame"><img src="assets/lake.webp" fetchpriority="high" alt=""><b>49 ГБ</b></div>
+            <svg class="wave"></svg>
+          </div>
+          <div class="piece">
+            <div class="frame"><img src="assets/lake.webp" fetchpriority="high" alt=""><b>49 ГБ</b></div>
+            <svg class="wave"></svg>
+          </div>
+          <div class="piece">
+            <div class="frame"><img src="assets/lake.webp" fetchpriority="high" alt=""><b>22 ГБ</b></div>
+            <svg class="wave"></svg>
+          </div>
+          <span class="verified"><svg><use href="#check"/></svg>SHA-256 совпадает</span>
+        </div>
+        <div class="sr" role="status">Три части по 49 ГБ, 49 ГБ и 22 ГБ</div>
+        <button class="demo-button" type="button">
+          <svg class="join" aria-hidden="true" viewBox="0 0 24 24"><path d="M1 12h7m-4-4 4 4-4 4m19-4h-7m4-4-4 4 4 4M12 3v3m0 4.5v3m0 4.5v3"/></svg>
+          <svg class="split" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 12H1m4-4-4 4 4 4m11-4h7m-4-4 4 4-4 4M12 3v3m0 4.5v3m0 4.5v3"/></svg>
+          <span>Собрать обратно</span>
+        </button>
+      </figure>
+    </section>
+
+    <section class="wrap how" id="how" aria-labelledby="how-title">
+      <div class="how-intro">
+        <h2 id="how-title">Как это работает</h2>
+        <p>Kroivo разделяет и собирает файлы и папки на твоём компьютере. Как их передать, выбираешь ты.</p>
+      </div>
+      <figure class="preview">
+        <div class="titlebar">
+          <span class="lights" aria-hidden="true"></span>
+          <div class="themes" role="group" aria-label="Тема скриншота">
+            <button type="button" aria-label="Тёмная тема" aria-pressed="true" data-theme="dark"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+            <button type="button" aria-label="Светлая тема" aria-pressed="false" data-theme="light"><svg aria-hidden="true"><use href="#sun"/></svg></button>
+          </div>
+        </div>
+        <img src="assets/preview-dark.png" alt="Окно Kroivo в тёмной теме. На вкладке «Разделить» выбрано видео на 120 ГБ, размер части — 49 ГБ." width="656" height="520">
+      </figure>
+      <ol class="steps">
+        <li><h3>Раздели файл</h3><p>Выбери файл или папку, задай размер части чуть меньше лимита облака и нажми «Разделить файл».</p></li>
+        <li><h3>Передай всю папку</h3><p>Отправь все части вместе с файлом <code>kroivo.json</code> через облако, мессенджер или на флешке.</p></li>
+        <li><h3>Собери на другом компьютере</h3><p>Перетащи полученную папку на вкладку «Собрать». Kroivo проверит контрольные суммы и соберёт оригинал.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap info" aria-labelledby="features-title">
+      <h2 id="features-title">Что ещё умеет Kroivo</h2>
+      <ul class="features">
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="2.5"/><path d="M5 18.5h14M7 22h10"/></svg>
+          <div><h3>Обработать несколько файлов</h3><p>Добавь их в очередь. Для каждого файла Kroivo создаст отдельную папку с частями.</p></div>
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.2 7M3 5v6h6m3-4v5l3 2"/></svg>
+          <div><h3>Продолжить после перерыва</h3><p>Сохрани задание при закрытии окна и продолжи разделение через историю. Оставь исходник и готовые части на месте.</p></div>
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
+          <div><h3>Защитить содержимое паролем</h3><p>Включи шифрование, а пароль передай отдельно. Имя исходного файла или папки и размеры останутся видны.</p></div>
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8.5 12l2.5 2.5 4.5-5"/></svg>
+          <div><h3>Восстановить одну часть</h3><p>Заранее создай резервную часть. Вместе с манифестом <code>kroivo.json</code> она поможет вернуть одну потерянную или повреждённую часть.</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap info" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Вопросы</h2>
+      <div class="questions">
+        <details>
+          <summary>Нужен ли Kroivo получателю?</summary>
+          <p>Обычный незашифрованный файл можно собрать без установки Kroivo, если при разделении добавили скрипты. Скачай весь комплект, при необходимости распакуй ZIP и запусти <code>Join-Windows.cmd</code> в Windows или <code>Join-macOS.command</code> в macOS. Запускай скрипты только из доверенного источника.</p>
+          <p>Если скриптов нет, открой комплект в Kroivo. Для целых папок, зашифрованных данных и восстановления нужен Kroivo 2.</p>
+        </details>
+        <details>
+          <summary>Что делать, если пропала часть?</summary>
+          <p>Если в комплекте есть резервная часть <code>recovery.bin</code> и манифест <code>kroivo.json</code>, Kroivo 2 при сборке восстановит одну потерянную или повреждённую часть.</p>
+          <p>Если резерва нет, пропал манифест или повреждено несколько частей, скачай недостающие файлы заново или попроси отправителя прислать их ещё раз.</p>
+        </details>
+        <details>
+          <summary>Можно ли работать офлайн?</summary>
+          <p>Да. Разделение, сборка и проверка файлов работают локально. Kroivo сам ничего не загружает в облако. Без интернета можно передать комплект на внешнем диске или флешке.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap support" aria-labelledby="support-title">
+      <h2 id="support-title">Помогло отправить файл?<br> <span>Поставь звезду на GitHub</span></h2>
+      <a class="button" href="https://github.com/DimonFalkon/Kroivo">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1Z"/></svg>
+        Поставить звезду <svg class="arrow" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/DimonFalkon" class="author"><img src="assets/icon.svg" width="36" height="36" alt="">Kroivo by DimonFalkon</a>
+    <a href="https://github.com/DimonFalkon/Kroivo/blob/main/LICENSE">GPL-3.0-only</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<!-- Copyright (C) 2026 DimonFalkon. GPL-3.0-only. See NOTICE for the section 7(b) attribution term. -->
+<defs>
+ <linearGradient id="kShell" x1=".2" y1="0" x2=".8" y2="1">
+  <stop stop-color="#292e3b"/><stop offset=".47" stop-color="#10121b"/><stop offset="1" stop-color="#05070c"/>
+ </linearGradient>
+ <linearGradient id="kEdge" x1=".2" y1="0" x2=".76" y2="1">
+  <stop stop-color="#666e83"/><stop offset=".42" stop-color="#202535"/><stop offset="1" stop-color="#161926"/>
+ </linearGradient>
+ <linearGradient id="kIce" x1=".5" y1="0" x2=".87" y2="1">
+  <stop stop-color="white"/><stop offset=".42" stop-color="#f6fbff"/><stop offset="1" stop-color="#a1c5ff"/>
+ </linearGradient>
+ <linearGradient id="kCut" x1=".08" y1=".1" x2=".8" y2=".97">
+  <stop stop-color="#90fff5"/><stop offset=".44" stop-color="#47c8ff"/><stop offset="1" stop-color="#7362ff"/>
+ </linearGradient>
+</defs>
+<rect x="98" y="98" width="828" height="828" rx="188" fill="url(#kShell)" stroke="url(#kEdge)" stroke-width="7"/>
+<path fill="url(#kIce)" d="M259 748V284Q259 252 291 252H400Q425 252 425 277V470L602 274Q621 252 650 252H797Q820 252 804 270L377 748Q357 771 327 771H282Q259 771 259 748Z"/>
+<path fill="url(#kCut)" d="M492 686Q484 673 495 661L603 540Q613 529 624 542L805 747Q824 771 794 771H603Q578 771 561 754Z"/>
+</svg>
